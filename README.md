@@ -1,3 +1,3 @@
-KINBECH for E-commerce project
+KinMEL for E-commerce project
 
 Author-Shovan Shiwakoti
