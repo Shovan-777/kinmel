@@ -72,7 +72,7 @@ const ProductTabs = ({ product }: { product: Product }) => {
                 {/* row 3 */}
                 <tr>
                   <th>Color:</th>
-                  <td>Silver, LightSlateGray, Blue</td>
+                  <td>Silver, LightSlateGray, green</td>
                 </tr>
               </tbody>
             </table>
