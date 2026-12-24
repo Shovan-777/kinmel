@@ -9,6 +9,7 @@
 // *********************
 
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const Hero = () => {
@@ -24,12 +25,12 @@ const Hero = () => {
             An Execlusive E-Market for the highest quality electronic product.
           </p>
           <div className="flex gap-x-1 max-lg:flex-col max-lg:gap-y-1">
-            <button className="bg-white text-green-600 font-bold px-12 py-3 max-lg:text-xl max-sm:text-lg hover:bg-gray-100">
+            <Link href="/shop" className="bg-white text-green-600 font-bold px-12 py-3 max-lg:text-xl max-sm:text-lg hover:bg-gray-100">
               BUY NOW
-            </button>
-            <button className="bg-white text-green-600 font-bold px-12 py-3 max-lg:text-xl max-sm:text-lg hover:bg-gray-100">
+            </Link>
+            <Link href="/#" className="bg-white text-green-600 font-bold px-12 py-3 max-lg:text-xl max-sm:text-lg hover:bg-gray-100">
               LEARN MORE
-            </button>
+            </Link>
           </div>
         </div>
         <Image
