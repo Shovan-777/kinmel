@@ -34,11 +34,11 @@ const Hero = () => {
           </div>
         </div>
         <Image
-          src="/earbud for banner.png"
-          width={400}
-          height={400}
-          alt="banner earbud"
-          className="max-md:w-[300px] max-md:h-[300px] max-sm:h-[250px] max-sm:w-[250px] w-auto h-auto"
+          src="/headphone for banner.webp"
+          width={2000}
+          height={2000}
+          alt="headphone earbud"
+          className="max-md:w-[500px] max-md:h-[500px] max-sm:h-[250px] max-sm:w-[250px] w-auto h-auto"
         />
       </div>
     </div>
