@@ -377,7 +377,7 @@ const CheckoutPage = () => {
                     <p className="text-gray-500">x{product?.amount}</p>
                   </div>
                   <p className="flex-none text-base font-medium">
-                    ${product?.price}
+                    Rs.{product?.price}
                   </p>
                 </li>
               ))}
