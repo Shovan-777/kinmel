@@ -30,7 +30,7 @@ async function checkProducts() {
       console.log(`\n${index + 1}. ${product.title}`);
       console.log(`   ID: ${product.id}`);
       console.log(`   Slug: ${product.slug}`);
-      console.log(`   Price: ${product.price}`);
+      console.log(`   Price: Rs.{product.price}`);
       console.log(`   Category: ${product.category?.name || "N/A"}`);
       console.log(`   In Stock: ${product.inStock}`);
     });
