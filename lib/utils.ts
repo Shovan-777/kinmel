@@ -83,16 +83,7 @@ export const incentives = [
 ];
 
 export const navigation = {
-  sale: [
-    { name: "Discounts", href: "#" },
-    { name: "News", href: "#" },
-    { name: "Register Discounts", href: "#" },
-  ],
-  about: [
-    { name: "About KinMEL", href: "#" },
-    { name: "Work With Us", href: "#" },
-    { name: "Company Profile", href: "#" },
-  ],
+
   buy: [
     { name: "KinMEL Loyalty Card", href: "#" },
     { name: "Terms Of Use", href: "#" },
