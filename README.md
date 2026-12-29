@@ -1,3 +1,3 @@
 KinMEL for E-commerce project
 
-Author-Shovan Shiwakoti
+Author-Shovan Shiwakoti , Sandesh Neupane , Sujit Phuyal
