@@ -28,9 +28,6 @@ const Hero = () => {
             <Link href="/shop" className="bg-white text-green-600 font-bold px-12 py-3 max-lg:text-xl max-sm:text-lg hover:bg-gray-100">
               BUY NOW
             </Link>
-            <Link href="/#" className="bg-white text-green-600 font-bold px-12 py-3 max-lg:text-xl max-sm:text-lg hover:bg-gray-100">
-              LEARN MORE
-            </Link>
           </div>
         </div>
         <Image
