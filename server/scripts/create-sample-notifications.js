@@ -31,7 +31,7 @@ async function createSampleNotifications() {
         id: nanoid(),
         userId: user.id,
         title: 'Payment Successful',
-        message: 'Your payment of $299.99 has been successfully processed.',
+        message: 'Your payment of Rs.299,99 has been successfully processed.',
         type: 'PAYMENT_STATUS',
         priority: 'HIGH',
         isRead: false,

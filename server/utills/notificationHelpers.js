@@ -95,17 +95,17 @@ const createPaymentNotification = async (userId, paymentStatus, amount, orderId)
     const statusMessages = {
       'success': {
         title: 'Payment Successful',
-        message: `Your payment of $${amount} has been successfully processed for order #${orderId}.`,
+        message: `Your payment of Rs.${amount} has been successfully processed for order #${orderId}.`,
         priority: 'HIGH'
       },
       'failed': {
         title: 'Payment Failed',
-        message: `Unfortunately, your payment of $${amount} for order #${orderId} could not be processed. Please try again.`,
+        message: `Unfortunately, your payment of Rs.${amount} for order #${orderId} could not be processed. Please try again.`,
         priority: 'URGENT'
       },
       'pending': {
         title: 'Payment Pending',
-        message: `Your payment of $${amount} for order #${orderId} is currently being processed.`,
+        message: `Your payment of Rs.${amount} for order #${orderId} is currently being processed.`,
         priority: 'NORMAL'
       }
     };
