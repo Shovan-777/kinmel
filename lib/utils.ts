@@ -83,18 +83,9 @@ export const incentives = [
 ];
 
 export const navigation = {
-
-  buy: [
-    { name: "KinMEL Loyalty Card", href: "#" },
-    { name: "Terms Of Use", href: "#" },
-    { name: "Privacy Policy", href: "#" },
-    { name: "Complaints", href: "#" },
-    { name: "Partners", href: "#" },
-  ],
-  help: [
-    { name: "Contact", href: "#" },
-    { name: "How to Buy at KinMEL", href: "#" },
-    { name: "FAQ", href: "#" },
+  Contact: [
+    { name: "Contact : 01-xxxxxx", href: "#" },
+    { name: "Email: info@kinmel.com", href: "#" },
   ],
 };
 

@@ -23,29 +23,13 @@ const Footer = () => {
               <div className="md:grid md:grid-cols-2 md:gap-8">
               </div>
               <div className="md:grid md:grid-cols-2 md:gap-8">
-                <div>
-                  <h3 className="text-base font-bold leading-6 text-green-600">
-                    Buying
-                  </h3>
-                  <ul role="list" className="mt-6 space-y-4">
-                    {navigation.buy.map((item) => (
-                      <li key={item.name}>
-                        <a
-                          href={item.href}
-                          className="text-sm leading-6 text-black hover:text-gray-700"
-                        >
-                          {item.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                
                 <div className="mt-10 md:mt-0">
                   <h3 className="text-base font-bold leading-6 text-green-600">
                     Support
                   </h3>
                   <ul role="list" className="mt-6 space-y-4">
-                    {navigation.help.map((item) => (
+                    {navigation.Contact.map((item) => (
                       <li key={item.name}>
                         <a
                           href={item.href}
