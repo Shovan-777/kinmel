@@ -25,6 +25,8 @@ const CheckoutPage = () => {
   });
   
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Simulated Mastercard payment: card details stay in the browser and are never sent or saved
+  const [card, setCard] = useState({ number: "", expiry: "", cvc: "" });
   const { products, total, clearCart } = useProductStore();
   const router = useRouter();
 
@@ -84,6 +86,19 @@ const CheckoutPage = () => {
       errors.push("Postal code must be at least 3 characters");
     }
     
+    // Test card check: only test numbers are accepted, so no real card can be used
+    const number = card.number.replace(/\s/g, "");
+    if (!["5555555555554444", "5105105105105100"].includes(number)) {
+      errors.push("Payment declined: use test card 5555 5555 5555 4444");
+    }
+    const match = card.expiry.trim().match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+    if (!match || new Date(2000 + Number(match[2]), Number(match[1])) <= new Date()) {
+      errors.push("Enter a future expiry date as MM/YY");
+    }
+    if (!/^\d{3}$/.test(card.cvc)) {
+      errors.push("CVC must be 3 digits");
+    }
+
     return errors;
   };
 
@@ -261,7 +276,7 @@ const CheckoutPage = () => {
         console.log('Note: Could not trigger notification refresh');
       }
       
-      toast.success("Order created successfully! You will be contacted for payment.");
+      toast.success("Test payment approved. Order created!");
       setTimeout(() => {
         router.push("/");
       }, 1000);
@@ -526,25 +541,45 @@ const CheckoutPage = () => {
               </div>
             </section>
 
-            {/* Payment Notice */}
+            {/* Payment (test mode) */}
             <section className="mt-10">
-              <div className="bg-green-50 border border-green-200 rounded-md p-4">
-                <div className="flex">
-                  <div className="flex-shrink-0">
-                    <svg className="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <div className="ml-3">
-                    <h3 className="text-sm font-medium text-green-800">
-                      Payment Information
-                    </h3>
-                    <div className="mt-2 text-sm text-green-700">
-                      <p>Payment will be processed after order confirmation. You will be contacted for payment details.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <h2 className="text-lg font-medium text-gray-900">Mastercard (test mode)</h2>
+              <p className="mt-2 text-sm text-gray-600">
+                Simulated payment. No money is charged. Do not enter a real card.
+              </p>
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                aria-label="Card number"
+                placeholder="5555 5555 5555 4444"
+                value={card.number}
+                onChange={(e) => setCard({ ...card, number: e.target.value })}
+                disabled={isSubmitting}
+                className="mt-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-700 focus:ring-green-700 sm:text-sm"
+              />
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                aria-label="Expiry date"
+                placeholder="MM/YY"
+                value={card.expiry}
+                onChange={(e) => setCard({ ...card, expiry: e.target.value })}
+                disabled={isSubmitting}
+                className="mt-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-700 focus:ring-green-700 sm:text-sm"
+              />
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                aria-label="CVC"
+                placeholder="CVC"
+                value={card.cvc}
+                onChange={(e) => setCard({ ...card, cvc: e.target.value })}
+                disabled={isSubmitting}
+                className="mt-4 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-700 focus:ring-green-700 sm:text-sm"
+              />
             </section>
 
             {/* Shipping Address */}
@@ -751,7 +786,7 @@ const CheckoutPage = () => {
                 disabled={isSubmitting}
                 className="w-full rounded-md border border-transparent bg-green-700 px-20 py-2 text-lg font-medium text-white shadow-sm hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 focus:ring-offset-gray-50 sm:order-last disabled:bg-gray-400 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? "Processing Order..." : "Place Order"}
+                {isSubmitting ? "Processing..." : "Pay (test) and place order"}
               </button>
             </div>
           </div>
